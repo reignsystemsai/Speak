@@ -47,5 +47,10 @@
     "@types/react": "~19.1.10",
     "@types/ws": "^8.18.1",
     "typescript": "~5.9.2"
+  },
+  "overrides": {
+    "@expo/metro-config@54.0.17": {
+      "postcss": "8.5.35"
+    }
   }
 }
