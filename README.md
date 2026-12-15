@@ -89,3 +89,15 @@ in the browser or Android bundle.
 
 Phase 5 reliability, media, privacy, validation, and physical-device follow-up
 are documented in [docs/beta-readiness-report.md](docs/beta-readiness-report.md).
+
+## Helix Places on Lifestyle 6
+
+The signed-in Level 10 web page uses its Supabase Edge Function to call the
+`/api/v1/places` search, photo, and route endpoints on **Speak - backend**.
+Set `HELIX_PLACES_SHARED_TOKEN` to the same randomly generated value on
+Speak - backend and the Level 10 Supabase project. It authenticates the Edge
+Function to Speak and stays on the servers.
+
+The existing `GOOGLE_MAPS_API_KEY` on Speak - backend needs Places API (New),
+Routes API, and Map Tiles API. The Level 10 deployment uses that Google key
+through Speak. No mobile release participates in this rollout.
