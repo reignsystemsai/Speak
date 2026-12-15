@@ -28,6 +28,7 @@ import { CallingOverlay } from '../src/features/calling/CallingOverlay';
 import { VoiceCallService } from '../src/features/calling/VoiceCallService';
 import { useAuth } from '../src/features/account/AuthProvider';
 import { AppMenu, type MenuDestination } from '../src/features/menu/AppMenu';
+import { PlacesScreen } from '../src/features/places/PlacesScreen';
 import { DestinationSheet } from '../src/features/menu/DestinationSheet';
 import { useLanguagePreferences } from '../src/features/languages/LanguagePreferencesProvider';
 
@@ -44,7 +45,7 @@ const LANGUAGE_LABELS: Record<string, string> = {
 
 type Gender = 'female' | 'male';
 type LanguageSide = 'one' | 'two';
-type Overlay = 'menu' | 'language' | 'calling' | MenuDestination | null;
+type Overlay = 'menu' | 'language' | 'calling' | 'places' | MenuDestination | null;
 
 const PINK = '#FF3E91';
 const BLUE = '#075BFF';
@@ -128,7 +129,7 @@ export default function InterpreterScreen() {
   const [genderTwo, setGenderTwo] = useState<Gender>('male');
   const [languageSide, setLanguageSide] = useState<LanguageSide>('one');
   const [overlay, setOverlay] = useState<Overlay>(null);
-  const { recoveryMode } = useAuth();
+  const { recoveryMode, user, isGuest } = useAuth();
   const { errorMessage, isActive, start, status, stop } = useRealtimeInterpreter(languageOne, languageTwo);
 
   useEffect(() => {
@@ -226,7 +227,8 @@ export default function InterpreterScreen() {
         </ScrollView>
       </SafeAreaView>
 
-      <AppMenu onClose={() => setOverlay(null)} onNavigate={setOverlay} visible={overlay === 'menu'} />
+      <AppMenu onClose={() => setOverlay(null)} onNavigate={setOverlay} onPlaces={() => setOverlay('places')} visible={overlay === 'menu'} />
+      {overlay === 'places' ? <PlacesScreen signedIn={Boolean(user && !isGuest)} onBack={() => setOverlay(null)} onSignIn={() => setOverlay('account')} /> : null}
       <LanguageSheet onClose={() => setOverlay(null)} onSelect={chooseLanguage} selectedLanguage={languageSide === 'one' ? languageOne : languageTwo} visible={overlay === 'language'} />
       <CallingOverlay onClose={() => setOverlay(null)} visible={overlay === 'calling'} />
       <Modal animationType="fade" onRequestClose={stop} transparent visible={status === 'failed'}>
@@ -240,7 +242,7 @@ export default function InterpreterScreen() {
         </BlurView>
       </Modal>
       <DestinationSheet
-        destination={overlay && overlay !== 'menu' && overlay !== 'language' && overlay !== 'calling' ? overlay : null}
+        destination={overlay && overlay !== 'menu' && overlay !== 'language' && overlay !== 'calling' && overlay !== 'places' ? overlay : null}
         onClose={() => setOverlay(null)}
       />
     </View>

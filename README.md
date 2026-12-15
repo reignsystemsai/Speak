@@ -89,3 +89,37 @@ in the browser or Android bundle.
 
 Phase 5 reliability, media, privacy, validation, and physical-device follow-up
 are documented in [docs/beta-readiness-report.md](docs/beta-readiness-report.md).
+
+
+## Speak Places and Directions
+
+The React Native app opens Places & Directions from the menu. The search field
+supports typing and keyboard dictation. Speak requests foreground location for
+each search and route. Google receives the query and location through the Speak
+backend. Place and route responses use private, no-store cache headers.
+
+Add `GOOGLE_MAPS_API_KEY` to the **Speak - backend** Render web service under
+Environment. Enable and restrict that Google server key to **Places API (New)**,
+**Routes API**, and **Map Tiles API**. The app continues to use its existing
+interpreter URL for translation and calling. The app defaults to
+`https://speak-backend-ykte.onrender.com` for Places. Set
+`EXPO_PUBLIC_PLACES_API_BASE_URL` only to test a different Speak backend.
+
+On **Speak - backend**, set `SPEAK_PLACES_SUPABASE_URL` and
+`SPEAK_PLACES_SUPABASE_PUBLISHABLE_KEY` to the URL and publishable key of the
+mobile app's existing Supabase project. These values let Places verify app
+sessions without an admin credential. This configuration is scoped to Places.
+
+For the signed-in Lifestyle 6 Level 10 companion change, set the same random
+server-to-server `HELIX_PLACES_SHARED_TOKEN` in **Speak - backend** and as a
+Supabase secret for the deployed `level10-owner` Edge Function. This credential
+is separate from the Google key and is never used by a client. Deploy Speak's
+backend first, then redeploy `level10-owner` and the Level 10 frontend. Rebuild
+the Speak Android and iOS apps to include the foreground location permission.
+
+Before release, make the app's public terms and privacy policy incorporate
+[Google Maps terms](https://www.google.com/help/terms_maps/) and the
+[Google Privacy Policy](https://www.google.com/policies/privacy/), respectively.
+Check a real search on a signed-in device, declined location permission, a place
+without a phone, the route overlay and map attribution, Start and Call, and the
+same search in signed-in Helix. Apple Maps may show a final Go button on iOS.
