@@ -48,6 +48,12 @@
       "expo-dev-client",
       "expo-secure-store",
       [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Speak to use your location to find nearby places and show driving routes."
+        }
+      ],
+      [
         "expo-contacts",
         {
           "contactsPermission": "Allow Interpreter to access your contacts only when you choose My Contacts."

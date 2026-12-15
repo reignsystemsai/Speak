@@ -43,9 +43,10 @@ const SECTIONS: Array<{ label: string; items: MenuItem[] }> = [
   },
 ];
 
-export function AppMenu({ onClose, onNavigate, visible }: {
+export function AppMenu({ onClose, onNavigate, onPlaces, visible }: {
   onClose: () => void;
   onNavigate: (destination: MenuDestination) => void;
+  onPlaces: () => void;
   visible: boolean;
 }) {
   const { isGuest, signOut, user } = useAuth();
@@ -58,6 +59,11 @@ export function AppMenu({ onClose, onNavigate, visible }: {
           <Text style={styles.closeText}>×</Text>
         </Pressable>
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+          <Pressable accessibilityRole="button" onPress={onPlaces} style={styles.row}>
+            <Text style={styles.icon}>⌖</Text>
+            <Text style={styles.label}>Places &amp; Directions</Text>
+            <Text style={styles.chevron}>›</Text>
+          </Pressable>
           {SECTIONS.map((section) => (
             <View key={section.label} style={styles.section}>
               <Text style={styles.sectionLabel}>{section.label}</Text>
